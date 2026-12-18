@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associació Tradició Viva Torrellenca</title>
+<meta name="description" content="Associació Tradició Viva Torrellenca: activitats per ajuntar les persones del poble de Torrelles de Foix.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Colors clars, treballats a partir del logo */
+  :root{
+    --paper:#FFFDF7;
+    --groc:#F8EBC4;        /* or suau del cercle del logo */
+    --verd-suau:#E3EBD0;   /* verd d'olivera molt clar */
+    --oliva:#56662A;       /* verd per a títols i botons */
+    --teula:#B8442F;       /* vermell de les faldilles (enllaços) */
+    --text:#3A2D22;
+    --linia:#E6DDBF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:"Source Serif 4",Georgia,serif;font-size:1.125rem;line-height:1.7;color:var(--text);background:var(--paper)}
+  h1,h2,h3,.marca,.boto{font-family:"Bricolage Grotesque",Arial,sans-serif}
+  h1,h2,h3{line-height:1.05;color:var(--oliva)}
+  a{color:var(--teula)}
+  :focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+  section{padding:5rem 0}
+  section h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1.5rem}
+  [id]{scroll-margin-top:5rem}
+
+  /* Capçalera */
+  header{background:var(--paper);border-bottom:1px solid var(--linia);position:sticky;top:0;z-index:10}
+  header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-top:.7rem;padding-bottom:.7rem}
+  .marca{color:var(--oliva);font-weight:800;font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:.7rem}
+  .marca img{height:44px;width:44px;border-radius:50%}
+  .menu{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.5rem}
+  .menu a{color:var(--text);text-decoration:none;font-size:1rem}
+  .menu a:hover{color:var(--teula)}
+  .menu a.insta{border:2px solid var(--oliva);color:var(--oliva);border-radius:999px;padding:.15rem .9rem;font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:600}
+  .menu a.insta:hover{background:var(--oliva);color:#fff}
+
+  /* Portada */
+  .portada{background:var(--groc);padding:4.5rem 0 0}
+  .portada .wrap{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+  .portada h1{font-weight:800;font-size:clamp(2.6rem,8vw,5.6rem);letter-spacing:-.02em;max-width:11ch}
+  .portada p{max-width:33rem;margin:1.5rem 0 2.2rem;font-size:1.25rem}
+  .portada .logo-gran{width:170px;height:170px;border-radius:50%;border:5px solid #fff}
+  .boto{display:inline-block;background:var(--oliva);color:#fff;font-weight:600;padding:.8rem 1.6rem;border-radius:4px;text-decoration:none;margin-right:.6rem}
+  .boto:hover{filter:brightness(1.12)}
+  .boto.clar{background:#fff;color:var(--oliva);border:2px solid var(--oliva);padding:.7rem 1.5rem}
+  .boto.clar:hover{background:var(--oliva);color:#fff;filter:none}
+  /* Cintes suaus, com les de les faldilles de les gitanes */
+  .cintes{height:48px;margin-top:4rem;background:
+    linear-gradient(#E88B76 0 12px,#F0C95F 12px 24px,#A9BA6B 24px 36px,#8DBBE0 36px 48px)}
+
+  /* Qui som */
+  .qui{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}
+  .qui p+p{margin-top:1rem}
+
+  /* Activitats */
+  .activitats{background:var(--verd-suau)}
+  .graella{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:3rem 2rem;margin-top:2rem;align-items:start}
+  .activitat{background:var(--paper);padding:0 0 1.3rem;box-shadow:0 1px 0 var(--linia)}
+  .activitat img,.activitat video{display:block;width:100%;background:var(--linia)}
+  .activitat img,.activitat video{aspect-ratio:4/3;height:auto;object-fit:cover;object-position:var(--pos,center)}
+  .activitat img.sencera,.activitat video.sencera{object-fit:contain;background:var(--groc)}  /* cartells i vídeos verticals: es veuen sencers */
+  .activitat h3{font-size:1.35rem;margin:1rem 1.2rem .3rem}
+  .activitat .data{margin:0 1.2rem .3rem;font-size:.95rem;color:var(--teula);font-weight:600}
+  .activitat p{margin:0 1.2rem;font-size:1rem;line-height:1.55}
+  .mes-activitats{margin-top:2.5rem}
+
+  /* Contacte */
+  .contacte{background:var(--paper)}
+  .contacte p+p{margin-top:1.2rem}
+
+  /* Ubicació */
+  .ubicacio{background:var(--groc)}
+  .mapa{margin-top:1.5rem;border:0;width:100%;height:400px;display:block;background:var(--linia)}
+  .ubicacio p a{font-weight:600}
+
+  footer{background:var(--verd-suau);color:var(--text);padding:1.5rem 0;font-size:.95rem}
+  footer a{color:var(--oliva)}
+
+  @media (max-width:760px){
+    .portada{padding-top:3rem}
+    .portada .wrap{grid-template-columns:1fr}
+    .portada .logo-gran{order:-1;width:130px;height:130px}
+    .qui{grid-template-columns:1fr;gap:1.5rem}
+    section{padding:3.5rem 0}
+    .mapa{height:320px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#inici">
+      <img src="img/logo.jpg" alt="">
+      Tradició Viva Torrellenca
+    </a>
+    <nav class="menu" aria-label="Menú principal">
+      <a href="#qui-som">Qui som</a>
+      <a href="#activitats">Activitats</a>
+      <a href="#contacte">Contacte</a>
+      <a href="#ubicacio">Ubicació</a>
+      <a class="insta" href="https://www.instagram.com/tvt_tradiciovivatorrrllenca/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inici">
+
+  <div class="portada">
+    <div class="wrap">
+      <div>
+        <h1>Tradició Viva Torrellenca</h1>
+        <p>Associació de Torrelles de Foix que organitza activitats per ajuntar les persones del poble.</p>
+        <a class="boto" href="#activitats">Descobreix què fem</a>
+        <a class="boto clar" href="https://www.instagram.com/tvt_tradiciovivatorrrllenca/" target="_blank" rel="noopener">Segueix-nos a Instagram</a>
+      </div>
+      <img class="logo-gran" src="img/logo.jpg" alt="Logotip de l'Associació Tradició Viva Torrellenca">
+    </div>
+    <div class="cintes" aria-hidden="true"></div>
+  </div>
+
+  <section id="qui-som">
+    <div class="wrap qui">
+      <h2>Qui som</h2>
+      <div>
+        <p>Som una associació de Torrelles de Foix i vam néixer el 2024 amb una idea senzilla: ajuntar les persones del poble.</p>
+        <p>Organitzem activitats per a tots els públics, com mercats, xerrades, balls, trobades i fires, perquè les tradicions i la vida del poble es continuïn vivint entre tots, de petits a grans.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="activitats" class="activitats">
+    <div class="wrap">
+      <h2>Activitats</h2>
+      <div class="graella" id="llista-activitats"></div>
+      <noscript><p>Activa JavaScript per veure les activitats.</p></noscript>
+      <p class="mes-activitats">Totes les novetats, al nostre <a href="https://www.instagram.com/tvt_tradiciovivatorrrllenca/" target="_blank" rel="noopener">Instagram</a>.</p>
+    </div>
+  </section>
+
+  <section id="contacte" class="contacte">
+    <div class="wrap">
+      <h2>Contacte</h2>
+      <p>Vols participar-hi, proposar una activitat o tens alguna pregunta? Escriu-nos un missatge a Instagram.</p>
+      <p><a class="boto" href="https://www.instagram.com/tvt_tradiciovivatorrrllenca/" target="_blank" rel="noopener">@tvt_tradiciovivatorrrllenca</a></p>
+    </div>
+  </section>
+
+  <section id="ubicacio" class="ubicacio">
+    <div class="wrap">
+      <h2>Ubicació</h2>
+      <p>Som a Torrelles de Foix, a l'Alt Penedès. <a href="https://www.google.com/maps/search/?api=1&query=Torrelles+de+Foix" target="_blank" rel="noopener">Obre el mapa gran</a>.</p>
+      <iframe class="mapa" title="Mapa de Torrelles de Foix" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Torrelles+de+Foix&output=embed"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Associació Tradició Viva Torrellenca · <a href="https://www.instagram.com/tvt_tradiciovivatorrrllenca/" target="_blank" rel="noopener">Instagram</a></div>
+</footer>
+
+<script src="activitats.js"></script>
+<script>
+  // Dibuixa les activitats a partir de la llista d'activitats.js
+  (function(){
+    var cont = document.getElementById('llista-activitats');
+    if(!cont || typeof ACTIVITATS === 'undefined') return;
+    ACTIVITATS.forEach(function(a){
+      var art = document.createElement('article');
+      art.className = 'activitat' + (a.vertical ? ' vertical' : '');
+
+      if(a.video){
+        var v = document.createElement('video');
+        v.controls = true; v.preload = 'none'; v.setAttribute('playsinline','');
+        if(a.poster) v.poster = a.poster;
+        if(a.alt) v.setAttribute('aria-label', a.alt);
+        if(a.ajust==='sencera') v.className='sencera';
+        if(a.posicio) v.style.setProperty('--pos', a.posicio);
+        var s = document.createElement('source');
+        s.src = a.video; s.type = 'video/mp4';
+        v.appendChild(s);
+        art.appendChild(v);
+      } else if(a.foto){
+        var img = document.createElement('img');
+        img.src = a.foto; img.alt = a.alt || ''; img.loading = 'lazy';
+        if(a.ajust==='sencera') img.className='sencera';
+        if(a.posicio) img.style.setProperty('--pos', a.posicio);
+        art.appendChild(img);
+      }
+
+      var h = document.createElement('h3');
+      h.textContent = a.titol;
+      art.appendChild(h);
+
+      if(a.data){
+        var d = document.createElement('p');
+        d.className = 'data';
+        var dt = new Date(a.data + 'T12:00:00');
+        d.textContent = dt.toLocaleDateString('ca-ES', {day:'numeric', month:'long', year:'numeric'});
+        art.appendChild(d);
+      }
+
+      var p = document.createElement('p');
+      p.textContent = a.text;
+      art.appendChild(p);
+
+      cont.appendChild(art);
+    });
+  })();
+</script>
+
+</body>
+</html>
